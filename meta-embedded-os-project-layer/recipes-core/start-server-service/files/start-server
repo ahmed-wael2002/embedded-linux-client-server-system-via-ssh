@@ -1,0 +1,27 @@
+#!/bin/sh
+
+case "$1" in
+	start)
+		echo "Starting server ..."
+		su - weston -c '
+		export QT_QPA_PLATFORM=wayland
+		export QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/qt5/plugins/platforms
+		export DISPLAY=:0
+		export USER_UID=1000
+		export XDG_RUNTIME_DIR=/run/user/$USER_UID
+		export WAYLAND_DISPLAY=wayland-1
+		
+		/usr/bin/server -platform wayland > /tmp/server.log 2>&1 &
+		'
+		;;
+	stop)
+		echo "Stopping server ..."
+		killall server
+		;;
+	*)
+		echo "Usage: $0 {start|stop}"
+		exit 1
+		;;
+esac
+
+exit 0 
